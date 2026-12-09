@@ -1,0 +1,468 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta-charset="utf-8"
+        <meta name="viewport"
+        content="width=device-width,initial-scale=1">
+           <style>
+        body{
+            background-color: #010200;
+            padding: none;
+            margin: 0px
+            font-family: Arial, helvetica, Sans-Serif;
+            box-sizing: border-box;
+        }
+        .topnav {
+            display: flex;
+            overflow: hidden;
+            background-color: #F9FFFE;
+            position: sticky;
+            width: 100%;
+            top: 0;
+            justify-content: Space-between;
+        }
+        .topnav a {
+            float: left;
+            color: #F52619;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .topnav a:hover {
+            background-color: #ddd;
+            color: black;
+
+        }
+        
+        /* Core Page Layout and Spacing */
+main {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+section {
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+/* Hero Section Styles */
+.hero {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+  padding: 8rem 2rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+}
+
+/* Feature Grid Layout */
+.features {
+  background-color: #f9f9f9;
+}
+
+.features h2 {
+  font-size: 2.25rem;
+  margin-bottom: 3rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: #fff;
+  padding: 2.5rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Button & Action Styles */
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #038d5a;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 2px solid #1e3c72;
+  color: #1e3c72;
+  margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+  background-color: #1e3c72;
+  color: #fff;
+}
+
+     /* Testimonials Section Wrapper */
+.testimonials {
+  padding: 5rem 2rem;
+  background-color: #f8f9fa; /* Light neutral background */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Header elements */
+.testimonials-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+}
+
+.testimonials-header .subheading {
+  color: #04AA6D; /* Highlight accent green color */
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.testimonials-header h2 {
+  font-size: 2.25rem;
+  color: #222;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.testimonials-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Responsive Layout Grid */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual Review Card Styling */
+.testimonial-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #eaeaea;
+}
+
+/* Subtle lift animation on cursor hover */
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Star rating style */
+.stars {
+  color: #ffc107; /* Gold color for stars */
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.review-text {
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+/* Client biographical info details */
+.client-info {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 1rem;
+}
+
+.client-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.client-name {
+  color: #222;
+  font-size: 1rem;
+}
+
+.client-role {
+  color: #777;
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}    
+   
+        
+                /* Base Footer Styles */
+        .site-footer {
+            background-color: #1a1a1a;
+            /* Dark sleek background */
+            color: #ffffff;
+            /* White text for visibility */
+            padding: 40px 20px 20px 20px;
+            font-family: sans-serif;
+            margin-top: auto;
+            /* Works with Flexbox body to push to bottom */
+
+        }
+
+        /* Three Column Layout Grid */
+        .footer-container {
+            max-width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            /* 3 equal columns */
+            gap: 40px;
+            /* Space between columns */
+        }
+
+        /* Column Header Styles */
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #00adb5;
+            /* Accent color for headings */
+        }
+
+        /* Column Text & Links Styles */
+        .footer-column p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #b3b3b3;
+            /* Light gray text for easier reading */
+            margin: 0 0 10px 0;
+        }
+
+        .footer-column a {
+            color: #00adb5;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+            /* Visual cue on hover */
+        }
+
+        /* Bottom Copyright Bar */
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333333;
+            /* Thin separating line */
+            font-size: 0.85rem;
+            color: #777777;
+        }
+
+        /* Responsive Fix for Mobile Phones */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                /* Stacks columns vertically on small screens */
+                gap: 12px;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+        
+    <div class="topnav">
+        <a href="./home.html">HOME</a>
+        <a href="./blog.html">BLOG</a>
+        <a href="./service.html">SERVICE</a>
+        <a href="./Contact.html">CONTACT</a>
+    </div>
+   
+    <div>
+       <main>
+  <!-- Hero Section: The most important message and button -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Transform Your thinking about Africa and African Roots</h1>
+      <p>We empower,enlighten and promote self-awernness of Africaness to known world.</p>
+      <a href="./contact.html" class="btn-primary">Get Started Today</a>
+    </div>
+  </section>
+
+  <!-- Features Section: What you offer or your main value pillars -->
+  <section class="features">
+    <h2>Welcome! This where knowledge is nesting</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Get the first-hand information from original African</h3>
+        <p>Telling the story of africaness to the world as it's supposed to told.Avoiding distortion .</p>
+      </div>
+      <div class="feature-card">
+        <h3>Enjoy the real africa energies</h3>
+        <p> spelled to educate,bring happiness and spread love among one world we living.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Humanity in human is key</h3>
+        <p>Ngai(God) is our everything.peace, love and unity bring the stability needed in today world
+         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section: A final push to get users to take action -->
+  <section class="cta-banner">
+    <h2>Be the part?</h2>
+    <p>Let's work together to build something incredible for your brand.</p>
+    <a href="./service.html" class="btn-secondary">View Our Services</a>
+  </section>
+</main>
+</div>
+  
+  
+  <div id="latest-blog-post">
+  <h2>Latest Blog</h2>
+  <div id="post-container">Loading latest post...</div>
+</div>
+
+    
+    <section class="testimonials">
+  <div class="testimonials-header">
+    <span class="subheading">Trust & Reviews</span>
+    <h2>What Our Clients Say</h2>
+    <p>Don't just take our word for it. Here is how we help businesses succeed.</p>
+  </div>
+
+  <div class="testimonial-grid">
+    <!-- Card 1 -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"This service completely transformed our online presence. Our traffic doubled in less than a month! The team was incredibly helpful throughout the entire setup process."</p>
+      <div class="client-info">
+        <div class="client-details">
+          <strong class="client-name">Sarah Jenkins</strong>
+          <span class="client-role">CEO, TechStart</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Incredibly professional, fast, and communicative. They delivered exactly what we asked for ahead of schedule. Highly recommend their web development services!"</p>
+      <div class="client-info">
+        <div class="client-details">
+          <strong class="client-name">David Chen</strong>
+          <span class="client-role">Founder, SparkMedia</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The layout looks absolutely brilliant on mobile devices. Our customers keep complimenting the clean look and how fast pages load now. Absolute game changer!"</p>
+      <div class="client-info">
+        <div class="client-details">
+          <strong class="client-name">Elena Rostova</strong>
+          <span class="client-role">Marketing Director, Apex</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+   <script> 
+    const rssUrl = 'https://yourblog.com';
+const apiUrl = `https://rss2json.com{encodeURIComponent(rssUrl)}`;
+
+fetch(apiUrl)
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'ok') {
+      const latest = data.items[0];
+      const html = `
+        <h3><a href="${latest.link}" target="_blank">${latest.title}</a></h3>
+        <p>${latest.description.substring(0, 150)}...</p>
+        <a href="${latest.link}" target="_blank">Read More</a>
+      `;
+      document.getElementById('post-container').innerHTML = html;
+    } else {
+      document.getElementById('post-container').innerText = 'Could not load the latest post.';
+    }
+  })
+  .catch(() => {
+    document.getElementById('post-container').innerText = 'Error loading feed.';
+  });
+</script>
+    
+    
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Column 1: About Us -->
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <p>
+                    We are dedicated to creating a modern african thought and friendly  experiences for everyone.
+                </p>
+                
+            </div>
+
+            <!-- Column 2: Contact Info -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>
+                    Email: <a href="mailto:emmanuelkioko09@gmail.com">emmanuelkioko09@gmail.com</a>
+                </p>
+                <p>
+                    Phone: +254119015422
+                </p>
+            </div>
+
+            <!-- Column 3: Author Bio -->
+            <div class="footer-column">
+                <h3>Author</h3>
+                <p>
+                    Designed and meticulously crafted with care by <strong>EMMANUEL KIOKO NZIOKA</strong>.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar: Copyright --7>
+        <div class="footer-bottom">
+                <p>
+                &copy; 2026 MANUELIXALIX INTERNATIONAL. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+</body>
+</html>

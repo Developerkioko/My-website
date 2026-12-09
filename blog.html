@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport",
+    content="width=device-width,initial-scale=1"
+    </head>
+    <link rel="stylesheet" href="blog.css">
+       <style>
+        body{
+            background-color: #f4f1ea; /* Warm paper /     sand beige */
+            color: #2c2c2c;            /* Soft off        -black ink tone */
+            padding: none;
+            margin: 0px
+            font-family: Arial, helvetica, Sans-Serif;
+            box-sizing: border-box;
+        }
+        
+    
+        .post-card {
+            background-color: #ffffff; /*Crisp white cards */
+             border: 1px solid #e1ded7; /* Soft sand borders */
+}
+
+        .topnav {
+            display: flex;
+            overflow: hidden;
+            background-color: #F9FFFE;
+            position: sticky;
+            width: 100%;
+            top: 0;
+            justify-content: Space-between;
+        }
+        .topnav a {
+            float: left;
+            color: #F52619;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .topnav a:hover {
+            background-color: #ddd;
+            color: black;
+
+        }
+                /* Base Footer Styles */
+        .site-footer {
+            background-color: #1a1a1a;
+            /* Dark sleek background */
+            color: #ffffff;
+            /* White text for visibility */
+            padding: 40px 20px 20px 20px;
+            font-family: sans-serif;
+            margin-top: auto;
+            /* Works with Flexbox body to push to bottom */
+
+        }
+
+        /* Three Column Layout Grid */
+        .footer-container {
+            max-width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            /* 3 equal columns */
+            gap: 40px;
+            /* Space between columns */
+        }
+
+        /* Column Header Styles */
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #00adb5;
+            /* Accent color for headings */
+        }
+
+        /* Column Text & Links Styles */
+        .footer-column p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #b3b3b3;
+            /* Light gray text for easier reading */
+            margin: 0 0 10px 0;
+        }
+
+        .footer-column a {
+            color: #00adb5;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+            /* Visual cue on hover */
+        }
+
+        /* Bottom Copyright Bar */
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333333;
+            /* Thin separating line */
+            font-size: 0.85rem;
+            color: #777777;
+        }
+
+        /* Responsive Fix for Mobile Phones */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                /* Stacks columns vertically on small screens */
+                gap: 12px;
+            }
+        }
+
+
+    </style>
+
+<body>
+       <div class="topnav">
+        <a href="./home.html">HOME</a>
+        <a href="./blog.html">BLOG</a>
+        <a href="./service.html">SERVICE</a>
+        <a href="./Contact.html">CONTACT</a>
+    </div>
+    <div>
+        <!-- Link to go back to your main homepage index file -->
+    <a href="./home.html" class="back-link">← Back to Home</a>
+
+    <h1>My Blog Posts</h1>
+    <hr>
+
+    <!-- THIS IS WHERE YOUR POSTS WILL DYNAMICALLY APPEAR -->
+    <div id="blog-posts-wrapper"></div>
+
+    <!-- PAGINATION NAVIGATION BUTTONS -->
+    <div class="pagination-container">
+        <button id="prev-button" class="page-btn" onclick="changePage(-1)">← Previous Page</button>
+        <span id="page-indicator">Page 1</span>
+        <button id="next-button" class="page-btn" onclick="changePage(1)">Next Page →</button>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. WRITE ALL YOUR BLOG TOPICS HERE!
+        // ==========================================
+        // To add a new page/topic in the future, just add another line inside these brackets [ ]
+        const myBlogData = [
+            { title: "Topic 1: AFRICA", date: "September 19, 2026", content:"Africa is the second largest continent in known world below europe.The continent is divided into two halves by equitor.It's home to many bt divided by imaginery borders to form countries.Africa is divided into 54 countries.Each of the country is ruled by either president or prime minister or a king.<hr>In early civilization Africa was one, had prosperious kingdoms, advanced medicine(herbal).Land was communal everyone had a share.</hr>" },
+            { title: "Topic:• Don't Miss: Hiking the trail to Tugela Falls, which is officially recognized as the world's second-tallest waterfall" },
+            { title: "Topic 3: Discovering JavaScript Links", date: "September 14, 2026", content: "Instead of copying files over and over, I am using JavaScript to handle multi-page layouts automatically." },
+            { title: "Topic 4: Keeping Files Clean", date: "September 15, 2026", content: "Organizing files properly makes a developer's life easy. Keeping scripts at the bottom keeps things fast." },
+            { title: "Topic 5: Fixing the Blog Navbar link", date: "September 16, 2026", content: "Using anchor tags to open standalone HTML subfiles makes structural changes highly isolated and safe." },
+            
+            // --- THESE AUTOMATICALLY MOVE TO PAGE 2 BECAUSE WE ONLY SHOW 5 POSTS AT A TIME ---
+            { title: "Topic 6: Welcome to Page 2!", date: "September 17, 2026", content: "Look at that! This is topic number six, so it automatically created page 2 for us without needing a page2.html file." },
+            { title: "Topic 7: Planning My Next Project", date: "September 18, 2026", content: "Now that my multi-page blog system works flawlessly, I am going to plan a portfolio grid system next." }
+        ];
+
+        // ==========================================
+        // 2. MULTI-PAGE LOGIC CONFIGURATION
+        // ==========================================
+        const postsPerPage = 5; // Change this number to control how many topics fit on one page
+        let currentPage = 1;
+
+        function displayBlogPage() {
+            const container = document.getElementById("blog-posts-wrapper");
+            container.innerHTML = ""; // Clear out the previous layout page view
+
+            // Find the slice boundary calculations
+            const start = (currentPage - 1) * postsPerPage;
+            const end = start + postsPerPage;
+            const currentDisplayList = myBlogData.slice(start, end);
+
+            // Generate HTML structure for each active post card block
+            currentDisplayList.forEach(post => {
+                const card = document.createElement("div");
+                card.className = "post-card";
+                card.innerHTML = `
+                    <h2>${post.title}</h2>
+                    <p class="post-date">Published: ${post.date}</p>
+                    <p>${post.content}</p>
+                `;
+                container.appendChild(card);
+            });
+
+            // Update display states for labels and buttons
+            document.getElementById("page-indicator").innerText = `Page ${currentPage}`;
+            document.getElementById("prev-button").disabled = (currentPage === 1);
+            document.getElementById("next-button").disabled = (end >= myBlogData.length);
+        }
+
+        // ==========================================
+        // 3. PAGE TURN CONTROL FUNCTION
+        // ==========================================
+        function changePage(direction) {
+            currentPage += direction;
+            displayBlogPage();
+            window.scrollTo(0, 0); // Smooth scroll reader back up to top of the page view
+        }
+
+        // Initialize and fire execution loop automatically on page load window trigger
+        displayBlogPage();
+    </script>
+   
+    
+        
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Column 1: About Us -->
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <p>
+                    We are dedicated to creating a modern african thought and friendly  experiences for everyone.
+                </p>
+            </div>
+
+            <!-- Column 2: Contact Info -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>
+                    Email: <a href="mailto:emmanuelkioko09@gmail.com">emmanuelkioko09@gmail.com</a>
+                </p>
+                <p>
+                    Phone: +254119015422
+                </p>
+            </div>
+
+            <!-- Column 3: Author Bio -->
+            <div class="footer-column">
+                <h3>Author</h3>
+                <p>
+                    Designed and meticulously crafted with care by <strong>EMMANUEL KIOKO NZIOKA</strong>.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar: Copyright -->
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 MANUELIXALIX INTERNATIONAL. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
